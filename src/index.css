@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --accent-primary: #4f46e5;
+    --app-bg: #0D0E12;
+    --app-bg-fg: #F4F5F7;
+    --app-bg-fg-muted: #a1a1aa;
+    --app-header-bg: rgba(13, 14, 18, 0.84);
+    --app-surface: #13151C;
+    --app-surface-solid: #13151C;
+    --app-surface-subtle: rgba(255, 255, 255, 0.06);
+    --app-surface-fg: #F4F5F7;
+    --app-surface-muted: #a1a1aa;
+    --app-border-color: rgba(255, 255, 255, 0.16);
+    --app-border-width: 1px;
+    --app-radius: 16px;
+    --app-radius-control: 16px;
+    --app-radius-modal: 16px;
+    --app-icon-color: #a1a1aa;
+    --app-accent: #4f46e5;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--app-bg);
+    color: var(--app-bg-fg);
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global Design Token Classes controlled by Appearance Settings */
+.app-canvas {
+  background-color: var(--app-bg);
+  color: var(--app-bg-fg);
+}
+
+.app-header {
+  background-color: var(--app-header-bg);
+  border-bottom: var(--app-border-width) solid var(--app-border-color);
+  color: var(--app-bg-fg);
+}
+
+.app-rail {
+  background-color: var(--app-surface);
+  border-right: var(--app-border-width) solid var(--app-border-color);
+}
+
+.app-mobile-nav {
+  background-color: var(--app-surface);
+  border-top: var(--app-border-width) solid var(--app-border-color);
+}
+
+.app-panel {
+  border-radius: var(--app-radius);
+  border: var(--app-border-width) solid var(--app-border-color);
+  background-color: var(--app-surface);
+  color: var(--app-surface-fg);
+}
+
+.app-card {
+  border-radius: var(--app-radius);
+  border: var(--app-border-width) solid var(--app-border-color);
+  background-color: var(--app-surface);
+  color: var(--app-surface-fg);
+}
+
+.app-image-card {
+  border-radius: var(--app-radius);
+  border: var(--app-border-width) solid var(--app-border-color);
+}
+
+.app-modal {
+  border-radius: var(--app-radius-modal);
+  border: var(--app-border-width) solid var(--app-border-color);
+  background-color: var(--app-surface-solid);
+  color: var(--app-surface-fg);
+}
+
+.app-control {
+  border-radius: var(--app-radius-control);
+  border: var(--app-border-width) solid var(--app-border-color);
+}
+
+.app-input {
+  border-radius: var(--app-radius-control);
+  border: var(--app-border-width) solid var(--app-border-color);
+  background-color: var(--app-surface-subtle);
+  color: var(--app-surface-fg);
+}
+
+.app-btn {
+  border-radius: var(--app-radius-control);
+  border: var(--app-border-width) solid var(--app-border-color);
+}
+
+.app-icon {
+  color: var(--app-icon-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 134, 148, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 134, 148, 0.45);
+}

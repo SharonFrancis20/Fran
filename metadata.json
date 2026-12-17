@@ -1,0 +1,6 @@
+{
+  "name": "Afflatus",
+  "description": "AI-Driven Visual Discovery and Personalized Aesthetic Recommendation Platform combining curated inspiration feeds, smart boards, creator portfolios, and visual search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
