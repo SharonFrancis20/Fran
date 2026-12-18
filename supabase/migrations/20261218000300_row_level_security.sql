@@ -15,6 +15,72 @@ alter table public.conversations enable row level security;
 alter table public.messages enable row level security;
 
 -- ---------------------------------------------------------------------------
+-- Table privileges. Automatic API access to new tables is disabled, so every
+-- privilege is granted explicitly and matches the policies below. RLS still
+-- filters every row; these grants only decide which operations can be attempted.
+-- Inserts and updates are limited to client-writable columns, so ids,
+-- timestamps and other server-managed columns always come from defaults or triggers.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+
+revoke all on table
+  public.profiles, public.posts, public.likes, public.saved_posts,
+  public.boards, public.board_posts, public.follows, public.follow_requests,
+  public.comments, public.notifications, public.conversations, public.messages
+from public, anon, authenticated;
+
+grant select on public.profiles to anon, authenticated;
+grant update (username, display_name, bio, avatar_path, is_private) on public.profiles to authenticated;
+
+grant select on public.posts to anon, authenticated;
+grant insert (author_id, title, description, image_path, tags, visibility) on public.posts to authenticated;
+grant update (title, description, image_path, tags, visibility) on public.posts to authenticated;
+grant delete on public.posts to authenticated;
+
+grant select on public.likes to anon, authenticated;
+grant insert (user_id, post_id) on public.likes to authenticated;
+grant delete on public.likes to authenticated;
+
+grant select on public.saved_posts to authenticated;
+grant insert (user_id, post_id) on public.saved_posts to authenticated;
+grant delete on public.saved_posts to authenticated;
+
+grant select on public.boards to anon, authenticated;
+grant insert (owner_id, name, description, is_private) on public.boards to authenticated;
+grant update (name, description, is_private) on public.boards to authenticated;
+grant delete on public.boards to authenticated;
+
+grant select on public.board_posts to anon, authenticated;
+grant insert (board_id, post_id) on public.board_posts to authenticated;
+grant delete on public.board_posts to authenticated;
+
+grant select on public.follows to anon, authenticated;
+grant insert (follower_id, following_id) on public.follows to authenticated;
+grant delete on public.follows to authenticated;
+
+grant select on public.follow_requests to authenticated;
+grant insert (requester_id, target_id) on public.follow_requests to authenticated;
+grant delete on public.follow_requests to authenticated;
+
+-- Comment UPDATE is granted on body only, further down with the comment policies.
+grant select on public.comments to anon, authenticated;
+grant insert (post_id, author_id, body) on public.comments to authenticated;
+grant delete on public.comments to authenticated;
+
+-- Notifications are created only by SECURITY DEFINER triggers/functions.
+-- UPDATE is granted on read_at only, further down.
+grant select on public.notifications to authenticated;
+grant delete on public.notifications to authenticated;
+
+grant select on public.conversations to authenticated;
+grant insert (participant_one, participant_two) on public.conversations to authenticated;
+
+-- Message UPDATE is granted on read_at only, further down.
+grant select on public.messages to authenticated;
+grant insert (conversation_id, sender_id, body) on public.messages to authenticated;
+grant delete on public.messages to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- Profiles: basic identity is public (so private accounts can still be found
 -- and requested); content visibility is enforced on posts, boards, etc.
 -- Rows are created by public.handle_new_user() and removed with the auth user.

@@ -175,8 +175,14 @@ security definer
 set search_path = ''
 as $$
 begin
+  -- RLS only allows direct follows of public accounts, so a follow of a private
+  -- account comes from accept_follow_request(). The target just accepted it and
+  -- already got a 'follow_request' notification, so a 'follow' one is redundant.
   insert into public.notifications (recipient_id, actor_id, type)
-  values (new.following_id, new.follower_id, 'follow');
+  select new.following_id, new.follower_id, 'follow'
+  from public.profiles p
+  where p.id = new.following_id
+    and not p.is_private;
   return new;
 end;
 $$;
@@ -239,6 +245,11 @@ revoke execute on function public.accept_follow_request(uuid) from public, anon;
 grant execute on function public.accept_follow_request(uuid) to authenticated;
 
 -- Policies evaluate these as the calling role, so both roles need EXECUTE.
+-- Reset first so only the explicit grants below apply.
+revoke execute on function public.viewer_follows(uuid) from public, anon, authenticated;
+revoke execute on function public.can_view_profile_content(uuid) from public, anon, authenticated;
+revoke execute on function public.can_view_post(uuid) from public, anon, authenticated;
+
 grant execute on function public.viewer_follows(uuid) to anon, authenticated;
 grant execute on function public.can_view_profile_content(uuid) to anon, authenticated;
 grant execute on function public.can_view_post(uuid) to anon, authenticated;
