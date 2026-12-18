@@ -32,6 +32,7 @@ import { ProfilePage } from './components/ProfilePage';
 import { BoardsPage } from './components/BoardsPage';
 import { SettingsPage } from './components/SettingsPage';
 import { PinDetailModal } from './components/PinDetailModal';
+import { DataModeNotice } from './components/DataModeNotice';
 import {
   EditProfileModal,
   MessagesDrawer,
@@ -785,6 +786,8 @@ export default function App() {
         />
 
         {/* Feedback Toast */}
+        <DataModeNotice />
+
         {feedbackToast && (
           <div
             role="status"
