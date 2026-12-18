@@ -2,7 +2,8 @@
 --
 -- Path convention (enforced below):
 --   <user_id>/posts/<file>   post images, readable when the referencing post is visible
---   <user_id>/avatar/<file>  profile avatars, readable by everyone
+--   <user_id>/avatar/<file>  profile avatars, readable when referenced by profiles.avatar_path
+--                            and the viewer passes can_view_profile_content
 -- The bucket is private, so clients read files through signed URLs
 -- (supabase.storage.from('post-images').createSignedUrl(...)), which these policies govern.
 
@@ -56,7 +57,12 @@ create policy "post-images: read own files, avatars, and images of visible posts
     bucket_id = 'post-images'
     and (
       (storage.foldername(name))[1] = (select auth.uid())::text
-      or (storage.foldername(name))[2] = 'avatar'
+      or exists (
+        select 1
+        from public.profiles profile
+        where profile.avatar_path = storage.objects.name
+          and public.can_view_profile_content(profile.id)
+      )
       or exists (
         select 1
         from public.posts p
